@@ -1,0 +1,767 @@
+
+:root {
+    --dark-green: #123c2b;
+    --green: #28764c;
+    --gold: #e8b84c;
+    --light: #f3f7f3;
+    --text: #1c2921;
+    --gray: #69766e;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    overflow-x: hidden;
+}
+
+h1, h2, h3, .logo {
+    font-family: 'Outfit', sans-serif;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+img {
+    width: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+.section {
+    padding: 90px 8%;
+}
+
+.green {
+    color: var(--green);
+}
+
+.gold {
+    color: var(--gold);
+}
+
+.tag {
+    color: var(--green);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+    display: inline-block;
+    margin-bottom: 18px;
+}
+
+
+/* NAVIGATION */
+
+.navbar {
+    min-height: 82px;
+    padding: 15px 8%;
+    background: var(--dark-green);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: white;
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.logo-icon {
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    background: var(--gold);
+    color: var(--dark-green);
+    border-radius: 8px;
+}
+
+.navbar nav {
+    display: flex;
+    align-items: center;
+    gap: 27px;
+}
+
+.navbar nav a {
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.navbar nav a:hover,
+.navbar nav a.active {
+    color: var(--gold);
+}
+
+.navbar nav .nav-btn {
+    color: var(--dark-green);
+    background: var(--gold);
+    padding: 12px 19px;
+    border-radius: 5px;
+}
+
+.menu-toggle {
+    display: none;
+    color: white;
+    background: transparent;
+    border: none;
+    font-size: 27px;
+    cursor: pointer;
+}
+
+
+/* BUTTONS */
+
+.btn {
+    display: inline-block;
+    padding: 15px 23px;
+    border-radius: 5px;
+    font-size: 14px;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.btn-primary {
+    background: var(--gold);
+    color: var(--dark-green);
+}
+
+.btn-primary:hover {
+    background: white;
+    transform: translateY(-4px);
+}
+
+.btn-outline {
+    border: 1px solid white;
+    color: white;
+}
+
+.btn-outline:hover {
+    background: white;
+    color: var(--dark-green);
+}
+
+
+/* HOMEPAGE HERO */
+
+.hero {
+    min-height: 630px;
+    display: flex;
+    align-items: center;
+    padding: 90px 8%;
+    color: white;
+
+    background:
+    linear-gradient(90deg,
+    rgba(8, 30, 18, 0.91),
+    rgba(8, 30, 18, 0.23)),
+    url("images/tractors-and-equipment.jpg")
+    center/cover no-repeat;
+}
+
+.hero-content {
+    max-width: 680px;
+    animation: fadeUp 1s ease;
+}
+
+.hero .tag {
+    color: var(--gold);
+}
+
+.hero h1 {
+    font-size: clamp(48px, 7vw, 78px);
+    line-height: 1.05;
+    margin-bottom: 22px;
+}
+
+.hero h1 span {
+    color: var(--gold);
+}
+
+.hero-content > p {
+    max-width: 520px;
+    line-height: 1.9;
+    color: #e2eae3;
+    font-size: 17px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 32px;
+}
+
+.hero-location {
+    margin-top: 55px;
+    color: white;
+    font-size: 14px;
+}
+
+
+/* INTRO */
+
+.intro {
+    text-align: center;
+    max-width: 950px;
+    margin: auto;
+}
+
+.intro h2,
+.section-heading h2 {
+    font-size: clamp(31px, 4vw, 45px);
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.intro p,
+.section-heading p {
+    color: var(--gray);
+    line-height: 1.9;
+}
+
+
+/* SECTION HEADINGS */
+
+.section-heading {
+    max-width: 650px;
+    margin: 0 auto 48px;
+    text-align: center;
+}
+
+
+/* EQUIPMENT */
+
+.equipment {
+    background: var(--light);
+}
+
+.equipment-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 26px;
+}
+
+.equipment-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 28px rgba(0,0,0,0.06);
+    transition: 0.3s;
+}
+
+.equipment-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+}
+
+.equipment-card > img {
+    height: 260px;
+    transition: 0.4s;
+}
+
+.equipment-card:hover > img {
+    transform: scale(1.04);
+}
+
+.equipment-info {
+    padding: 25px;
+}
+
+.product-label {
+    color: var(--green);
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 800;
+}
+
+.equipment-info h3 {
+    font-size: 22px;
+    margin: 12px 0;
+}
+
+.equipment-info p {
+    color: var(--gray);
+    line-height: 1.8;
+    font-size: 14px;
+    min-height: 52px;
+}
+
+.text-link {
+    display: inline-block;
+    color: var(--green);
+    font-weight: 800;
+    font-size: 14px;
+    margin-top: 20px;
+}
+
+
+/* GALLERY */
+
+.gallery-heading {
+    margin: 65px 0 25px;
+    text-align: center;
+}
+
+.gallery-heading h3 {
+    font-size: 27px;
+    margin-bottom: 10px;
+}
+
+.gallery-heading p {
+    color: var(--gray);
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.gallery img {
+    height: 350px;
+    border-radius: 12px;
+    transition: 0.3s;
+}
+
+.gallery img:hover {
+    transform: scale(1.015);
+}
+
+
+/* OWNERS */
+
+.owners {
+    background: white;
+}
+
+.owner-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px;
+    max-width: 850px;
+    margin: auto;
+}
+
+.owner-card {
+    padding: 40px 25px;
+    border: 1px solid #e5ece6;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.04);
+    transition: 0.3s;
+}
+
+.owner-card:hover {
+    transform: translateY(-7px);
+    border-color: var(--gold);
+}
+
+.owner-avatar {
+    width: 75px;
+    height: 75px;
+    margin: 0 auto 18px;
+    background: var(--dark-green);
+    color: var(--gold);
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    font-size: 30px;
+    font-weight: 800;
+}
+
+.owner-role {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--green);
+    font-weight: 800;
+}
+
+.owner-card h3 {
+    margin: 12px 0;
+    font-size: 27px;
+}
+
+.owner-card > a:not(.call-btn) {
+    display: block;
+    color: var(--gray);
+    margin: 10px 0 18px;
+}
+
+.call-btn {
+    display: inline-block;
+    padding: 12px 28px;
+    background: var(--dark-green);
+    color: white;
+    border-radius: 5px;
+    font-weight: 700;
+}
+
+
+/* CONTACT */
+
+.contact {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+    background: var(--dark-green);
+    color: white;
+}
+
+.contact .tag {
+    color: var(--gold);
+}
+
+.contact-content h2 {
+    font-size: clamp(35px, 4vw, 52px);
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.contact-content h2 span {
+    color: var(--gold);
+}
+
+.contact-content p {
+    color: #d3dfd5;
+    line-height: 1.9;
+    margin-bottom: 30px;
+}
+
+.contact-details {
+    display: grid;
+    gap: 30px;
+}
+
+.contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+}
+
+.contact-item > span {
+    font-size: 27px;
+}
+
+.contact-item h3 {
+    margin-bottom: 8px;
+}
+
+.contact-item p {
+    color: #d3dfd5;
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+
+/* SERVICES PAGE HERO */
+
+.services-hero {
+    padding: 100px 8%;
+    text-align: center;
+    color: white;
+    background:
+    linear-gradient(rgba(9,40,25,.88), rgba(9,40,25,.88)),
+    url("images/tractors-and-equipment.jpg") center/cover;
+}
+
+.services-hero .tag {
+    color: var(--gold);
+}
+
+.services-hero h1 {
+    font-size: clamp(38px, 5vw, 60px);
+    margin-bottom: 20px;
+}
+
+.services-hero h1 span {
+    color: var(--gold);
+}
+
+.services-hero p {
+    color: #e2eae3;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+
+/* SERVICES CARDS */
+
+.services-section {
+    background: var(--light);
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.service-card {
+    padding: 35px 27px;
+    background: white;
+    border-radius: 12px;
+    border: 1px solid #e6eee7;
+    transition: 0.3s;
+}
+
+.service-card:hover {
+    background: var(--dark-green);
+    color: white;
+    transform: translateY(-7px);
+}
+
+.service-icon {
+    font-size: 38px;
+}
+
+.service-card h3 {
+    margin: 20px 0 12px;
+    font-size: 22px;
+}
+
+.service-card p {
+    color: var(--gray);
+    line-height: 1.8;
+    font-size: 14px;
+    min-height: 75px;
+}
+
+.service-card:hover p {
+    color: #dce8de;
+}
+
+.service-card > a {
+    display: inline-block;
+    margin-top: 20px;
+    color: var(--green);
+    font-weight: 800;
+    font-size: 14px;
+}
+
+.service-card:hover > a {
+    color: var(--gold);
+}
+
+
+/* SERVICE GALLERY */
+
+.service-gallery {
+    text-align: center;
+}
+
+.service-gallery img {
+    max-height: 500px;
+    border-radius: 12px;
+}
+
+
+/* SERVICE CTA */
+
+.service-cta {
+    padding: 75px 8%;
+    text-align: center;
+    background: var(--dark-green);
+    color: white;
+}
+
+.service-cta h2 {
+    font-size: clamp(28px, 4vw, 42px);
+    margin-bottom: 15px;
+}
+
+.service-cta p {
+    color: #dce8de;
+    margin-bottom: 28px;
+    line-height: 1.8;
+}
+
+.service-cta .btn {
+    margin: 5px;
+}
+
+
+/* FOOTER */
+
+.footer {
+    padding: 40px 8% 20px;
+    background: #092719;
+    color: white;
+}
+
+.footer-top,
+.footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.footer-top {
+    padding-bottom: 25px;
+}
+
+.footer-top p,
+.footer-bottom {
+    color: #bdc9c0;
+    font-size: 13px;
+}
+
+.footer-top > a:last-child {
+    color: var(--gold);
+}
+
+.footer-bottom {
+    border-top: 1px solid #345342;
+    padding-top: 20px;
+}
+
+
+/* ANIMATION */
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* TABLET */
+
+@media(max-width: 1000px) {
+    .navbar {
+        padding: 15px 5%;
+    }
+
+    .navbar nav {
+        gap: 15px;
+    }
+
+    .equipment-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+
+/* MOBILE */
+
+@media(max-width: 768px) {
+
+    .section {
+        padding: 65px 6%;
+    }
+
+    .navbar {
+        min-height: 72px;
+        padding: 12px 6%;
+    }
+
+    .logo {
+        font-size: 14px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .navbar nav {
+        display: none;
+        position: absolute;
+        top: 72px;
+        left: 0;
+        width: 100%;
+        background: var(--dark-green);
+        padding: 25px 6%;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .navbar nav.active {
+        display: flex;
+    }
+
+    .hero {
+        min-height: 580px;
+        padding: 75px 6%;
+    }
+
+    .hero h1 {
+        font-size: 48px;
+    }
+
+    .hero-location {
+        margin-top: 40px;
+    }
+
+    .equipment-grid,
+    .services-grid,
+    .owner-grid,
+    .contact {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery img {
+        height: 270px;
+    }
+
+    .equipment-card > img {
+        height: 250px;
+    }
+
+    .contact {
+        gap: 40px;
+    }
+
+    .footer-top,
+    .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+@media(max-width: 480px) {
+
+    .hero h1 {
+        font-size: 40px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .hero-buttons .btn {
+        text-align: center;
+    }
+}
